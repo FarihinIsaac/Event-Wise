@@ -1,0 +1,513 @@
+@startuml
+set namespaceSeparator ::
+
+class "event_wise_2::app_state.dart::ApplicationState" {
+  -bool _loggedIn
+  -bool _isAdmin
+  -DatabaseService _databaseService
+  +bool loggedIn
+  +bool isAdmin
+  +dynamic init()
+}
+
+"event_wise_2::app_state.dart::ApplicationState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"flutter::src::foundation::change_notifier.dart::ChangeNotifier" <|-- "event_wise_2::app_state.dart::ApplicationState"
+
+class "event_wise_2::component::AppBar.dart::CustomAppBar" {
+  +Size preferredSize
+  +Widget build()
+}
+
+"event_wise_2::component::AppBar.dart::CustomAppBar" o-- "dart::ui::Size"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::AppBar.dart::CustomAppBar"
+"flutter::src::widgets::preferred_size.dart::PreferredSizeWidget" <|-- "event_wise_2::component::AppBar.dart::CustomAppBar"
+
+class "event_wise_2::component::drawer.dart::Drawerbar" {
+  +List<Map<String, String>> menuItems
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::drawer.dart::Drawerbar"
+
+class "event_wise_2::component::event_hall_list.dart::EventHallList" {
+  +List<EventHallPackage> eventHallPackages
+  +Size size
+  +Widget build()
+}
+
+"event_wise_2::component::event_hall_list.dart::EventHallList" o-- "dart::ui::Size"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::event_hall_list.dart::EventHallList"
+
+class "event_wise_2::component::event_hall_preview.dart::EventHallPreview" {
+  +List<EventHallPackage> eventHallPackages
+  +Size size
+  +Widget build()
+}
+
+"event_wise_2::component::event_hall_preview.dart::EventHallPreview" o-- "dart::ui::Size"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::event_hall_preview.dart::EventHallPreview"
+
+class "event_wise_2::component::header.dart::Header" {
+  +Size? size
+  +void Function(String) onSearchChanged
+  +State<Header> createState()
+}
+
+"event_wise_2::component::header.dart::Header" o-- "dart::ui::Size"
+"event_wise_2::component::header.dart::Header" o-- "flutter::src::foundation::basic_types.dart::void Function(String)"
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::component::header.dart::Header"
+
+class "event_wise_2::component::header.dart::_HeaderState" {
+  -TextEditingController _searchController
+  +void initState()
+  +void dispose()
+  +Widget build()
+}
+
+"event_wise_2::component::header.dart::_HeaderState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::component::header.dart::_HeaderState"
+
+class "event_wise_2::component::my_bookings_list.dart::MyBookingsList" {
+  +List<Booking> bookings
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::my_bookings_list.dart::MyBookingsList"
+
+class "event_wise_2::component::preview_list.dart::PreviewList" {
+  +State<PreviewList> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::component::preview_list.dart::PreviewList"
+
+class "event_wise_2::component::preview_list.dart::_PreviewListState" {
+  +List<String> images
+  -ScrollController _controller
+  -Timer? _timer
+  +void initState()
+  +void dispose()
+  +Widget build()
+}
+
+"event_wise_2::component::preview_list.dart::_PreviewListState" o-- "flutter::src::widgets::scroll_controller.dart::ScrollController"
+"event_wise_2::component::preview_list.dart::_PreviewListState" o-- "dart::async::Timer"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::component::preview_list.dart::_PreviewListState"
+
+class "event_wise_2::component::sidebar_list.dart::SideBarList" {
+  +IconData icon
+  +String text
+  +void Function() onTap
+  +Widget build()
+}
+
+"event_wise_2::component::sidebar_list.dart::SideBarList" o-- "flutter::src::widgets::icon_data.dart::IconData"
+"event_wise_2::component::sidebar_list.dart::SideBarList" o-- "dart::ui::void Function()"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::component::sidebar_list.dart::SideBarList"
+
+class "event_wise_2::component::theme_notifier.dart::ThemeNotifier" {
+  -ThemeMode _themeMode
+  +ThemeMode themeMode
+  -dynamic _loadThemeMode()
+  +dynamic toggleTheme()
+}
+
+"event_wise_2::component::theme_notifier.dart::ThemeNotifier" o-- "flutter::src::material::app.dart::ThemeMode"
+"flutter::src::foundation::change_notifier.dart::ChangeNotifier" <|-- "event_wise_2::component::theme_notifier.dart::ThemeNotifier"
+
+class "event_wise_2::details::comments.dart::Comments" {
+  +FutureOr<void> Function(String) addMessage
+  +bool canComment
+  +State<Comments> createState()
+}
+
+"event_wise_2::details::comments.dart::Comments" o-- "null::FutureOr<void> Function(String)"
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::details::comments.dart::Comments"
+
+class "event_wise_2::details::comments.dart::_CommentsState" {
+  -GlobalKey<FormState> _formKey
+  -TextEditingController _controller
+  +void dispose()
+  +Widget build()
+}
+
+"event_wise_2::details::comments.dart::_CommentsState" o-- "flutter::src::widgets::framework.dart::GlobalKey<FormState>"
+"event_wise_2::details::comments.dart::_CommentsState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::details::comments.dart::_CommentsState"
+
+class "event_wise_2::details::event_hall_package.dart::EventHallPackage" {
+  +String id
+  +String title
+  +String description
+  +String image
+  +double price
+  +List<String> availableAddOns
+  +String name
+}
+
+class "event_wise_2::details::message.dart::MessageCard" {
+  +String message
+  +String sender
+  +DateTime timestamp
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::details::message.dart::MessageCard"
+
+class "event_wise_2::firebase_options.dart::DefaultFirebaseOptions" {
+  {static} +FirebaseOptions web
+  {static} +FirebaseOptions android
+  {static} +FirebaseOptions ios
+  {static} +FirebaseOptions macos
+  {static} +FirebaseOptions windows
+  {static} +FirebaseOptions currentPlatform
+}
+
+"event_wise_2::firebase_options.dart::DefaultFirebaseOptions" o-- "firebase_core_platform_interface::firebase_core_platform_interface.dart::FirebaseOptions"
+
+class "event_wise_2::firebase_repo::authentication.dart::AuthFunc" {
+  +bool loggedIn
+  +void Function() signOut
+  +Widget build()
+}
+
+"event_wise_2::firebase_repo::authentication.dart::AuthFunc" o-- "null::void Function()"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::firebase_repo::authentication.dart::AuthFunc"
+
+class "event_wise_2::main.dart::MyApp" {
+  +State<MyApp> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::main.dart::MyApp"
+
+class "event_wise_2::main.dart::_MyAppState" {
+  +Widget build()
+  -GoRouter _router()
+}
+
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::main.dart::_MyAppState"
+
+class "event_wise_2::model::booking.dart::Booking" {
+  +String bookingId
+  +String userId
+  +String eventHallPackageId
+  +String eventName
+  +double eventPrice
+  +String details
+  +int visitorPax
+  +DateTime startDate
+  +DateTime endDate
+  +int days
+  +List<String> addOns
+  +double totalPrice
+  +DateTime bookingDate
+  +String status
+  +Map<String, dynamic> toFirestore()
+}
+
+class "event_wise_2::page::admin_page.dart::AdminPage" {
+  +State<AdminPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::admin_page.dart::AdminPage"
+
+class "event_wise_2::page::admin_page.dart::_AdminPageState" {
+  -TabController _tabController
+  -DatabaseService _databaseService
+  -List<String> _bookingStatuses
+  +void initState()
+  +void dispose()
+  +Widget build()
+  -Widget _buildUserTab()
+  -Widget _buildUserSection()
+  -Widget _buildUserListItem()
+  -Widget _buildInfoRow()
+  -Color _getStatusColor()
+  -Widget _buildBookingTab()
+  -void _editUserDialog()
+  -void _confirmDeleteUser()
+  -void _grantAdminRole()
+  -void _revokeAdminRole()
+  -void _editBookingDialog()
+  -void _confirmDeleteBooking()
+}
+
+"event_wise_2::page::admin_page.dart::_AdminPageState" o-- "flutter::src::material::tab_controller.dart::TabController"
+"event_wise_2::page::admin_page.dart::_AdminPageState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::admin_page.dart::_AdminPageState"
+"flutter::src::widgets::ticker_provider.dart::SingleTickerProviderStateMixin" <|-- "event_wise_2::page::admin_page.dart::_AdminPageState"
+
+class "event_wise_2::page::booking_edit_page.dart::BookingEditPage" {
+  +String docId
+  +Map<String, dynamic> data
+  +State<BookingEditPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::booking_edit_page.dart::BookingEditPage"
+
+class "event_wise_2::page::booking_edit_page.dart::_BookingEditPageState" {
+  -GlobalKey<FormState> _formKey
+  -TextEditingController _eventNameController
+  -TextEditingController _visitorPaxController
+  -DateTime? _startDate
+  -DateTime? _endDate
+  -double _currentCalculatedTotalPrice
+  -double _hallPrice
+  -Map<String, double> _allPossibleAddOns
+  -Map<String, bool> _selectedAddOns
+  +void initState()
+  +void dispose()
+  -dynamic _selectDate()
+  -void _updateTotalPrice()
+  -dynamic _submitForm()
+  +Widget build()
+}
+
+"event_wise_2::page::booking_edit_page.dart::_BookingEditPageState" o-- "flutter::src::widgets::framework.dart::GlobalKey<FormState>"
+"event_wise_2::page::booking_edit_page.dart::_BookingEditPageState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::booking_edit_page.dart::_BookingEditPageState"
+
+class "event_wise_2::page::booking_page.dart::BookingPage" {
+  +EventHallPackage eventHallPackage
+  +State<BookingPage> createState()
+}
+
+"event_wise_2::page::booking_page.dart::BookingPage" o-- "event_wise_2::details::event_hall_package.dart::EventHallPackage"
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::booking_page.dart::BookingPage"
+
+class "event_wise_2::page::booking_page.dart::_BookingPageState" {
+  -DateTime? _startDate
+  -DateTime? _endDate
+  -TextEditingController _startDateController
+  -TextEditingController _endDateController
+  -TextEditingController _daysController
+  -TextEditingController _personsController
+  -GlobalKey<FormState> _formKey
+  -User? _currentUser
+  -DatabaseService _databaseService
+  -Map<String, double> _allPossibleAddOns
+  -Map<String, double> _currentPackageAllowedAddOns
+  -Map<String, bool> _selectedAddOns
+  -double _currentCalculatedTotalPrice
+  +void initState()
+  -void _initializeAddOnsForCurrentPackage()
+  +void dispose()
+  -void _updateTotalPrice()
+  -dynamic _selectStartDate()
+  -dynamic _selectEndDate()
+  -void _confirmBooking()
+  -dynamic _addMessage()
+  +Widget build()
+}
+
+"event_wise_2::page::booking_page.dart::_BookingPageState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"event_wise_2::page::booking_page.dart::_BookingPageState" o-- "flutter::src::widgets::framework.dart::GlobalKey<FormState>"
+"event_wise_2::page::booking_page.dart::_BookingPageState" o-- "firebase_auth::firebase_auth.dart::User"
+"event_wise_2::page::booking_page.dart::_BookingPageState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::booking_page.dart::_BookingPageState"
+
+class "event_wise_2::page::custom_register_page.dart::CustomRegisterPage" {
+  +State<CustomRegisterPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::custom_register_page.dart::CustomRegisterPage"
+
+class "event_wise_2::page::custom_register_page.dart::_CustomRegisterPageState" {
+  -TextEditingController _emailController
+  -TextEditingController _usernameController
+  -TextEditingController _passwordController
+  -TextEditingController _reEnterPasswordController
+  -DatabaseService _databaseService
+  -String? _errorMessage
+  -bool _isLoading
+  +void initState()
+  +void dispose()
+  -void _clearErrorMessage()
+  -dynamic _register()
+  +Widget build()
+  -Widget _buildTextField()
+}
+
+"event_wise_2::page::custom_register_page.dart::_CustomRegisterPageState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"event_wise_2::page::custom_register_page.dart::_CustomRegisterPageState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::custom_register_page.dart::_CustomRegisterPageState"
+
+class "event_wise_2::page::custom_sign_in_page.dart::CustomSignInPage" {
+  +State<CustomSignInPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::custom_sign_in_page.dart::CustomSignInPage"
+
+class "event_wise_2::page::custom_sign_in_page.dart::_CustomSignInPageState" {
+  -TextEditingController _emailUsernameController
+  -TextEditingController _passwordController
+  -DatabaseService _databaseService
+  -String? _errorMessage
+  -bool _isLoading
+  +void initState()
+  +void dispose()
+  -void _clearErrorMessage()
+  -bool _isEmail()
+  -dynamic _signIn()
+  +Widget build()
+  -Widget _buildTextField()
+}
+
+"event_wise_2::page::custom_sign_in_page.dart::_CustomSignInPageState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"event_wise_2::page::custom_sign_in_page.dart::_CustomSignInPageState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::custom_sign_in_page.dart::_CustomSignInPageState"
+
+class "event_wise_2::page::event_hall_page.dart::EventHallPage" {
+  +List<EventHallPackage> eventHallPackages
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::page::event_hall_page.dart::EventHallPage"
+
+class "event_wise_2::page::home_page.dart::HomePage" {
+  +State<HomePage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::home_page.dart::HomePage"
+
+class "event_wise_2::page::home_page.dart::_HomePageState" {
+  -String _searchQuery
+  -List<EventHallPackage> _filteredEventHallPackages
+  +void initState()
+  -void _updateSearchQuery()
+  -void _filterPackages()
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::home_page.dart::_HomePageState"
+
+class "event_wise_2::page::mybookings.dart::MyBookingsPage" {
+  +State<MyBookingsPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::mybookings.dart::MyBookingsPage"
+
+class "event_wise_2::page::mybookings.dart::_MyBookingsPageState" {
+  -User? _currentUser
+  +void initState()
+  +Widget build()
+}
+
+"event_wise_2::page::mybookings.dart::_MyBookingsPageState" o-- "firebase_auth::firebase_auth.dart::User"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::mybookings.dart::_MyBookingsPageState"
+
+class "event_wise_2::page::payment_page.dart::PaymentPage" {
+  +String bookingId
+  +Map<String, dynamic> bookingData
+  +State<PaymentPage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::payment_page.dart::PaymentPage"
+
+class "event_wise_2::page::payment_page.dart::_PaymentPageState" {
+  -bool _isLoading
+  -dynamic _updateBookingStatus()
+  +Widget build()
+  -Widget _buildDetailRow()
+}
+
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::payment_page.dart::_PaymentPageState"
+
+class "event_wise_2::page::profile_page.dart::CustomProfilePage" {
+  +State<CustomProfilePage> createState()
+}
+
+"flutter::src::widgets::framework.dart::StatefulWidget" <|-- "event_wise_2::page::profile_page.dart::CustomProfilePage"
+
+class "event_wise_2::page::profile_page.dart::_CustomProfilePageState" {
+  -GlobalKey<FormState> _formKey
+  -TextEditingController _nameController
+  -TextEditingController _emailController
+  -TextEditingController _phoneController
+  -TextEditingController _newPasswordController
+  -TextEditingController _confirmPasswordController
+  -bool _isPasswordVisible
+  -User? _currentUser
+  -DatabaseService _databaseService
+  -ImagePicker _picker
+  -File? _imageFile
+  +void initState()
+  -dynamic _fetchAndSetUserProfile()
+  +void dispose()
+  -dynamic _pickImage()
+  -dynamic _updateProfile()
+  -dynamic _changePassword()
+  +Widget build()
+}
+
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "flutter::src::widgets::framework.dart::GlobalKey<FormState>"
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "flutter::src::widgets::editable_text.dart::TextEditingController"
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "firebase_auth::firebase_auth.dart::User"
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "event_wise_2::service::database.dart::DatabaseService"
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "image_picker::image_picker.dart::ImagePicker"
+"event_wise_2::page::profile_page.dart::_CustomProfilePageState" o-- "dart::io::File"
+"flutter::src::widgets::framework.dart::State" <|-- "event_wise_2::page::profile_page.dart::_CustomProfilePageState"
+
+class "event_wise_2::page::settings_page.dart::SettingsPage" {
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::page::settings_page.dart::SettingsPage"
+
+class "event_wise_2::service::database.dart::DatabaseService" {
+  -FirebaseFirestore _firestore
+  +FirebaseFirestore firestore
+  +dynamic saveUser()
+  +dynamic getUser()
+  +dynamic isUsernameTaken()
+  +dynamic updateUserData()
+  +Stream<QuerySnapshot<Map<String, dynamic>>> getAdmins()
+  +dynamic grantAdminRole()
+  +dynamic revokeAdminRole()
+  +dynamic addBooking()
+  +Stream<QuerySnapshot<Map<String, dynamic>>> getUserBookings()
+  +Stream<QuerySnapshot<Map<String, dynamic>>> getAllBookings()
+  +dynamic updateBooking()
+  +dynamic deleteBooking()
+  +dynamic getData()
+  +dynamic addData()
+  +dynamic updateDocData()
+  +dynamic deleteDocData()
+}
+
+"event_wise_2::service::database.dart::DatabaseService" o-- "cloud_firestore::cloud_firestore.dart::FirebaseFirestore"
+
+class "event_wise_2::widget::widgets.dart::Header" {
+  +String heading
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::widget::widgets.dart::Header"
+
+class "event_wise_2::widget::widgets.dart::Paragraph" {
+  +String content
+  +Widget build()
+}
+
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::widget::widgets.dart::Paragraph"
+
+class "event_wise_2::widget::widgets.dart::IconAndDetail" {
+  +IconData icon
+  +String detail
+  +Widget build()
+}
+
+"event_wise_2::widget::widgets.dart::IconAndDetail" o-- "flutter::src::widgets::icon_data.dart::IconData"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::widget::widgets.dart::IconAndDetail"
+
+class "event_wise_2::widget::widgets.dart::StyledButton" {
+  +Widget child
+  +void Function() onPressed
+  +Widget build()
+}
+
+"event_wise_2::widget::widgets.dart::StyledButton" o-- "flutter::src::widgets::framework.dart::Widget"
+"event_wise_2::widget::widgets.dart::StyledButton" o-- "null::void Function()"
+"flutter::src::widgets::framework.dart::StatelessWidget" <|-- "event_wise_2::widget::widgets.dart::StyledButton"
+
+
+@enduml
